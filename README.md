@@ -20,7 +20,9 @@ No browser, no dev server, no Electron. Native Swift, a few megabytes, instant.
 [Download](https://github.com/SolankiYogesh/ReadmeLens/releases/latest) &nbsp;·&nbsp;
 [FAQ](https://readmelens.github.io/#frequently-asked-questions)
 
-<img src="docs/screenshot-github-dark.png" width="880" alt="ReadmeLens rendering a document in the GitHub Dark theme">
+<video src="docs/promo.mp4" width="880" autoplay loop muted playsinline controls poster="docs/screenshot-github-dark.png">
+  Your browser doesn't support embedded video. <a href="docs/promo.mp4">Watch it here</a>.
+</video>
 
 </div>
 
