@@ -411,13 +411,18 @@ Two repository secrets make that last part work:
   rm sparkle_private_key.txt
   ```
 
-- `SITE_REPO_TOKEN` — a token with write access to the separate
-  `ReadmeLens/readmelens.github.io` repo, since a `GITHUB_TOKEN` only reaches
-  the repo the workflow runs in. Create a fine-grained personal access token
-  scoped to just that repo (Contents: Read and write), then:
+- `SITE_REPO_DEPLOY_KEY` — the private half of an SSH deploy key with write
+  access to the separate `ReadmeLens/readmelens.github.io` repo, since a
+  `GITHUB_TOKEN` only reaches the repo the workflow runs in. A deploy key is
+  scoped to that one repo and never expires. Deploy keys must be allowed in
+  the ReadmeLens organization's member-privilege settings. Then:
 
   ```bash
-  gh secret set SITE_REPO_TOKEN --repo SolankiYogesh/ReadmeLens
+  ssh-keygen -t ed25519 -N "" -C readmelens-release-ci -f site_key
+  gh repo deploy-key add site_key.pub --repo ReadmeLens/readmelens.github.io \
+    --allow-write --title "ReadmeLens release CI (appcast publish)"
+  gh secret set SITE_REPO_DEPLOY_KEY --repo SolankiYogesh/ReadmeLens < site_key
+  rm site_key site_key.pub
   ```
 
 ## FAQ

@@ -117,25 +117,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.version.outputs.tag }}" \
-            "${{ steps.package.outputs.zip }}" \
-            checksums.txt \
-            --title "ReadmeLens ${{ steps.version.outputs.tag }}" \
-            --notes-file RELEASE_NOTES.md \
-            --generate-notes
+          TAG="${{ steps.version.outputs.tag }}"
+          # Re-running a release (say, after a later step failed) finds it
+          # already published: refresh its assets instead of failing here.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "${{ steps.package.outputs.zip }}" \
+              checksums.txt \
+              --clobber
+          else
+            gh release create "$TAG" \
+              "${{ steps.package.outputs.zip }}" \
+              checksums.txt \
+              --title "ReadmeLens $TAG" \
+              --notes-file RELEASE_NOTES.md \
+              --generate-notes
+          fi
 
       # Everything below feeds Sparkle: existing users see this as the
       # in-app "what's new" text and get pointed at the asset just
       # published above.
       - name: Fetch the site repo
         env:
-          SITE_REPO_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}
+          # A deploy key with write access to the site repo only. Unlike a
+          # personal access token it never expires, which is what broke the
+          # v0.11.5 appcast push.
+          SITE_REPO_DEPLOY_KEY: ${{ secrets.SITE_REPO_DEPLOY_KEY }}
         run: |
-          if [ -z "$SITE_REPO_TOKEN" ]; then
-            echo "::error::SITE_REPO_TOKEN secret is not set — see README ▸ Releasing"
+          if [ -z "$SITE_REPO_DEPLOY_KEY" ]; then
+            echo "::error::SITE_REPO_DEPLOY_KEY secret is not set — see README ▸ Releasing"
             exit 1
           fi
-          git clone --depth 1 "https://x-access-token:${SITE_REPO_TOKEN}@github.com/${SITE_REPO}.git" site_repo
+          KEY="$RUNNER_TEMP/site_repo_key"
+          printf '%s\n' "$SITE_REPO_DEPLOY_KEY" > "$KEY"
+          chmod 600 "$KEY"
+          export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 "git@github.com:${SITE_REPO}.git" site_repo
+          # The publish step pushes from this clone; keep it on the same key.
+          git -C site_repo config core.sshCommand "$GIT_SSH_COMMAND"
 
       - name: Write appcast release notes
         run: |
