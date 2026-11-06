@@ -13,17 +13,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor private static var queued: [URL] = []
 
     /// Finder may deliver a multi-file selection as several separate open
-    /// events rather than one. Without coalescing, each would replace the
-    /// trail and only the last file would survive.
-    @MainActor private static var batch: [URL] = []
-    @MainActor private static var batchTask: Task<Void, Never>?
-    /// Finder can be slow to deliver a large selection, so the window is
-    /// generous; the cost of waiting is a fraction of a second.
-    private static let batchWindow: UInt64 = 700_000_000
-    /// A batch arriving soon after the previous one is treated as part of the
-    /// same selection and extends the trail rather than replacing it.
+    /// events rather than one. The first event opens straight away, so the
+    /// document appears with no delay, and any batch arriving soon after it
+    /// is treated as part of the same selection: it extends the trail rather
+    /// than replacing it.
     private static let continuationWindow: TimeInterval = 3
     @MainActor private static var lastOpenedAt: Date?
+
+    /// Set once AppKit has finished launching. Documents a launch was asked
+    /// to open are delivered before this, so once it is set the window knows
+    /// whether it has a real file to show or should fall back to the welcome
+    /// document.
+    @MainActor private static var hasFinishedLaunching = false
+    @MainActor private static var launchWaiters: [CheckedContinuation<Void, Never>] = []
+    /// Extra time after launch for an open event that lands just behind it.
+    private static let launchGrace: UInt64 = 150_000_000
 
     /// Invoked for File ▸ Print. AppKit sends `print:` down the responder
     /// chain; if nothing implements it, macOS shows its own "does not support
@@ -37,36 +41,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in Self.enqueue(files) }
     }
 
-    /// Gathers everything that arrives within a short window into one trail.
+    /// Opens files the moment they arrive, extending the current trail when
+    /// they belong to the same selection as the previous batch.
     @MainActor
     private static func enqueue(_ files: [URL]) {
-        batch.append(contentsOf: files)
-        batchTask?.cancel()
-        batchTask = Task { @MainActor in
-            try? await Task.sleep(nanoseconds: batchWindow)
-            guard !Task.isCancelled else { return }
-
-            let collected = batch
-            batch = []
-            guard !collected.isEmpty else { return }
-
-            guard let document else {
-                queued.append(contentsOf: collected)
-                return
-            }
-
-            let isContinuation = lastOpenedAt.map {
-                Date().timeIntervalSince($0) < continuationWindow
-            } ?? false
-
-            if isContinuation {
-                document.append(collected)
-            } else {
-                document.open(collected)
-            }
-            lastOpenedAt = Date()
-            NSApp.activate(ignoringOtherApps: true)
+        guard let document else {
+            queued.append(contentsOf: files)
+            return
         }
+
+        let isContinuation = lastOpenedAt.map {
+            Date().timeIntervalSince($0) < continuationWindow
+        } ?? false
+
+        if isContinuation {
+            document.append(files)
+        } else {
+            document.open(files)
+        }
+        lastOpenedAt = Date()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        Task { @MainActor in Self.finishLaunching() }
+    }
+
+    @MainActor
+    private static func finishLaunching() {
+        hasFinishedLaunching = true
+        let waiters = launchWaiters
+        launchWaiters.removeAll()
+        waiters.forEach { $0.resume() }
+    }
+
+    /// Returns once any documents the launch was asked to open have had the
+    /// chance to arrive. The window waits on this before showing the welcome
+    /// document, so a file opened from Finder or `open -a` is the first thing
+    /// on screen instead of appearing after the welcome page.
+    @MainActor
+    static func settleLaunch() async {
+        if !hasFinishedLaunching {
+            await withCheckedContinuation { launchWaiters.append($0) }
+        }
+        try? await Task.sleep(nanoseconds: launchGrace)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -119,11 +137,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let pending = queued
             queued.removeAll()
             model.open(pending)
+            lastOpenedAt = Date()
             return
         }
         let arguments = launchArgumentURLs()
         if !arguments.isEmpty {
             model.open(arguments)
+            lastOpenedAt = Date()
         }
     }
 

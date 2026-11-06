@@ -7,6 +7,15 @@ struct ContentView: View {
     @EnvironmentObject private var defaultApp: DefaultAppCoordinator
     @Environment(\.theme) private var theme
     @Environment(\.typography) private var typography
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// True until launch has settled. Until then the window shows only the
+    /// canvas, so neither the welcome page nor the "Open a Markdown file"
+    /// placeholder flashes up before a file opened from Finder.
+    @State private var isSettlingLaunch = true
+
+    /// Drives the fade-and-rise each time a different document is shown.
+    @State private var isRevealed = false
 
     var body: some View {
         ZStack {
@@ -68,7 +77,15 @@ struct ContentView: View {
             loadDrop(providers)
         }
         .task {
+            await AppDelegate.settleLaunch()
             if document.isEmpty { document.loadWelcome() }
+            isSettlingLaunch = false
+            reveal()
+        }
+        .onChange(of: document.url) { _, _ in
+            // Only a different document animates in. A live reload keeps the
+            // same URL, so the reader's position stays put without a flicker.
+            reveal()
         }
         .onChange(of: document.blocks) { _, blocks in
             search.documentChanged(to: blocks)
@@ -104,6 +121,8 @@ struct ContentView: View {
                         }
                     }
                     .frame(maxHeight: .infinity)
+                } else if document.isEmpty && isSettlingLaunch {
+                    Color.clear
                 } else if document.isEmpty {
                     MessageView(
                         systemImage: "doc.richtext",
@@ -113,7 +132,25 @@ struct ContentView: View {
                     .frame(maxHeight: .infinity)
                 } else {
                     DocumentScrollView(blocks: document.blocks)
+                        .opacity(isRevealed ? 1 : 0)
+                        .offset(y: isRevealed || reduceMotion ? 0 : 10)
                 }
+            }
+        }
+    }
+
+    /// Hides the document instantly, then fades and lifts it into place.
+    ///
+    /// The scroll view is kept rather than rebuilt, so in-document anchors
+    /// set while a link opens another file still reach it.
+    private func reveal() {
+        var instant = Transaction()
+        instant.disablesAnimations = true
+        withTransaction(instant) { isRevealed = false }
+        Task { @MainActor in
+            await Task.yield()
+            withAnimation(.easeOut(duration: reduceMotion ? 0.15 : 0.28)) {
+                isRevealed = true
             }
         }
     }
