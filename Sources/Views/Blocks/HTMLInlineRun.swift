@@ -276,7 +276,7 @@ struct HTMLDetailsView: View {
         for case let .element(child) in element.children where child.tag == "summary" {
             return child.children
         }
-        return [.text("Details")]
+        return [.text(String(localized: "Details"))]
     }
 
     private var content: [HTMLNode] {

@@ -11,6 +11,8 @@
 		026812182E535B80325DD619 /* HTMLNodesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08E2DE2AD6A60B2ADDF9A1D /* HTMLNodesView.swift */; };
 		02EEAE22F089018B5D799C09 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272F12ADEC84882D136F3F89 /* AppDelegate.swift */; };
 		03B3980D87AB62AEDFA8CCAC /* Welcome.md in Resources */ = {isa = PBXBuildFile; fileRef = 710730D0833F7BE1B4AC8E15 /* Welcome.md */; };
+		04CAF7429CE64103AB56CE04 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B27AB3E72E6542FCBC27916C /* Localizable.xcstrings */; };
+		05BC09343E3A4C2BA0174B47 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B27AB3E72E6542FCBC27916C /* Localizable.xcstrings */; };
 		0720D9CC9E1DDD8344503B0E /* CodeBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5CD739050A07BA13ECEF79 /* CodeBlockView.swift */; };
 		08784E6179831696BABF401D /* RenderBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84C34635C525C5CA9011962 /* RenderBlock.swift */; };
 		0A78065229C6A473AEE96465 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = D79369082BDA9E8F3BAC17BA /* Typography.swift */; };
@@ -168,7 +170,8 @@
 		6AB38B59C317107A1596C271 /* ReadmeLensTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReadmeLensTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B902ACF41B13280DB6023D6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		6D460D7AEFCC6608A821FB57 /* ReadmeLens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReadmeLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		710730D0833F7BE1B4AC8E15 /* Welcome.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Welcome.md; sourceTree = "<group>"; };
+		7466443756CA44AF8157BA86 /* en */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = en; path = Welcome/en.lproj/Welcome.md; sourceTree = "<group>"; };
+		74807E1E7A5444ABA4C5752C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = "zh-Hans"; path = "Welcome/zh-Hans.lproj/Welcome.md"; sourceTree = "<group>"; };
 		7A616E6F7F632F8450A89E59 /* ReadmeLensQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ReadmeLensQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8396B417ED8EE9D4C067F0B9 /* DefaultAppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultAppCoordinator.swift; sourceTree = "<group>"; };
 		86644D315C3640380D70D737 /* SearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
@@ -185,6 +188,7 @@
 		AFE23720B2152D78F35D3858 /* ThemeFileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeFileTests.swift; sourceTree = "<group>"; };
 		B0521C09D905085B18135CBC /* LanguageGrammar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageGrammar.swift; sourceTree = "<group>"; };
 		B20E3CCB9DABE8A64DE38911 /* DocumentPrinter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentPrinter.swift; sourceTree = "<group>"; };
+		B27AB3E72E6542FCBC27916C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B293CB144DA7EFA878596450 /* OutlineAndSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlineAndSearchTests.swift; sourceTree = "<group>"; };
 		B43A7E2538BEBCFDFADB3851 /* HTMLIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLIntegrationTests.swift; sourceTree = "<group>"; };
 		BA92C56E5FEA190EEB211519 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -340,6 +344,7 @@
 			isa = PBXGroup;
 			children = (
 				DAD611EDABF5EE906C9DA99D /* Assets.xcassets */,
+				B27AB3E72E6542FCBC27916C /* Localizable.xcstrings */,
 				C6BC9A3D75330392AEE1D3A3 /* Mermaid */,
 				710730D0833F7BE1B4AC8E15 /* Welcome.md */,
 			);
@@ -428,6 +433,7 @@
 			buildConfigurationList = A5F7DEA327548A76B35E6245 /* Build configuration list for PBXNativeTarget "ReadmeLensQuickLook" */;
 			buildPhases = (
 				EF972A3C1F9872A11DE11DC1 /* Sources */,
+				282AF204C4D5429EA0D13579 /* Resources */,
 				4F6969322D2F7F07A6BAEE9A /* Frameworks */,
 			);
 			buildRules = (
@@ -511,6 +517,7 @@
 			knownRegions = (
 				Base,
 				en,
+				"zh-Hans",
 			);
 			mainGroup = F4C01FB25B2E2DF1D8086FB0;
 			minimizedProjectReferenceProxies = 1;
@@ -531,11 +538,20 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		282AF204C4D5429EA0D13579 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05BC09343E3A4C2BA0174B47 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		31604A958CD882BC7873B5D8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				8E97755B398338D446FC4120 /* Assets.xcassets in Resources */,
+				04CAF7429CE64103AB56CE04 /* Localizable.xcstrings in Resources */,
 				1CE90A3725A2246CD5813B39 /* Mermaid in Resources */,
 				03B3980D87AB62AEDFA8CCAC /* Welcome.md in Resources */,
 			);
@@ -677,6 +693,18 @@
 			targetProxy = BF0DFA67F51D2D44A319C6EA /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		710730D0833F7BE1B4AC8E15 /* Welcome.md */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7466443756CA44AF8157BA86 /* en */,
+				74807E1E7A5444ABA4C5752C /* zh-Hans */,
+			);
+			name = Welcome.md;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		117EA9C8D75DDF7B5A68341C /* Release */ = {

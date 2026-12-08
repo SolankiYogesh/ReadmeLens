@@ -76,7 +76,7 @@ final class DefaultAppCoordinator: ObservableObject {
         let types = contentTypes
 
         guard !types.isEmpty else {
-            lastError = "No Markdown file type is registered on this Mac yet."
+            lastError = String(localized: "No Markdown file type is registered on this Mac yet.")
             return
         }
 
@@ -98,8 +98,8 @@ final class DefaultAppCoordinator: ObservableObject {
 
         if !isDefault, lastError == nil {
             lastError = isInstalled
-                ? "macOS did not apply the change. Try setting it from Finder’s Get Info panel."
-                : "Move ReadmeLens to your Applications folder and try again."
+                ? String(localized: "macOS did not apply the change. Try setting it from Finder’s Get Info panel.")
+                : String(localized: "Move ReadmeLens to your Applications folder and try again.")
         }
     }
 

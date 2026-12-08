@@ -113,7 +113,8 @@ struct ContentView: View {
                             systemImage: document.needsAccessToOpen
                                 ? "folder.badge.questionmark" : "exclamationmark.triangle",
                             title: document.needsAccessToOpen
-                                ? "Permission needed" : "Couldn’t open file",
+                                ? String(localized: "Permission needed")
+                                : String(localized: "Couldn’t open file"),
                             detail: message
                         )
                         if document.needsAccessToOpen {
@@ -126,8 +127,8 @@ struct ContentView: View {
                 } else if document.isEmpty {
                     MessageView(
                         systemImage: "doc.richtext",
-                        title: "Open a Markdown file",
-                        detail: "Press ⌘O, or drop a .md file anywhere in this window."
+                        title: String(localized: "Open a Markdown file"),
+                        detail: String(localized: "Press ⌘O, or drop a .md file anywhere in this window.")
                     )
                     .frame(maxHeight: .infinity)
                 } else {
@@ -228,7 +229,7 @@ struct FolderAccessBanner: View {
     @Environment(\.typography) private var typography
 
     private var folderName: String {
-        document.baseDirectory?.lastPathComponent ?? "this folder"
+        document.baseDirectory?.lastPathComponent ?? String(localized: "this folder")
     }
 
     var body: some View {
@@ -261,7 +262,7 @@ struct FolderAccessBanner: View {
 
 /// Asks for a one-time folder grant and hands it to the document.
 struct GrantAccessButton: View {
-    let label: String
+    let label: LocalizedStringKey
     var small = false
 
     @EnvironmentObject private var document: DocumentModel
@@ -278,8 +279,8 @@ struct GrantAccessButton: View {
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
         panel.directoryURL = directory
-        panel.message = "Grant ReadmeLens read access to this folder."
-        panel.prompt = "Grant Access"
+        panel.message = String(localized: "Grant ReadmeLens read access to this folder.")
+        panel.prompt = String(localized: "Grant Access")
 
         guard panel.runModal() == .OK, let chosen = panel.url else { return }
         if FolderAccessStore.shared.store(chosen) {

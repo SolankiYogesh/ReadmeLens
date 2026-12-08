@@ -68,8 +68,9 @@ struct ThemePalettePopover: View {
                 swatchCanvas: themeStore.current.canvas,
                 swatchAccent: themeStore.current.link,
                 swatchBorder: themeStore.current.border,
-                title: "Follow System",
-                subtitle: themeStore.systemIsDark ? "Dark now" : "Light now",
+                title: String(localized: "Follow System"),
+                subtitle: themeStore.systemIsDark
+                    ? String(localized: "Dark now") : String(localized: "Light now"),
                 isSelected: themeStore.selectedID == ThemeStore.autoID
             ) {
                 themeStore.selectedID = ThemeStore.autoID

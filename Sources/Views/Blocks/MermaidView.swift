@@ -144,7 +144,7 @@ private struct MermaidWebView: NSViewRepresentable {
             // grants that access explicitly instead of hoping for it.
             webView.loadFileURL(page, allowingReadAccessTo: directory)
         } catch {
-            onError("Couldn't prepare the diagram: \(error.localizedDescription)")
+            onError(String(localized: "Couldn't prepare the diagram: \(error.localizedDescription)"))
         }
     }
 
@@ -171,7 +171,7 @@ private struct MermaidWebView: NSViewRepresentable {
                 snapshot(fitting: size)
 
             case "error":
-                onError(body["message"] as? String ?? "Failed to render diagram.")
+                onError(body["message"] as? String ?? String(localized: "Failed to render diagram."))
 
             default:
                 break
@@ -179,11 +179,11 @@ private struct MermaidWebView: NSViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            onError("Page load failed: \(error.localizedDescription)")
+            onError(String(localized: "Page load failed: \(error.localizedDescription)"))
         }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-            onError("Page load failed: \(error.localizedDescription)")
+            onError(String(localized: "Page load failed: \(error.localizedDescription)"))
         }
 
         /// Rasterises the freshly-rendered diagram so printing (which cannot
@@ -282,7 +282,7 @@ enum MermaidHTMLBuilder {
           // A hang inside mermaid's own layout (seen with long node labels in a
           // zero-width container before first layout) would otherwise spin the
           // progress indicator forever with no signal at all.
-          const watchdog = setTimeout(() => reportError("Timed out rendering the diagram."), 8000);
+          const watchdog = setTimeout(() => reportError(\(jsString(String(localized: "Timed out rendering the diagram.")))), 8000);
 
           (async () => {
             try {

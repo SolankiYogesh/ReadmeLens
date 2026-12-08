@@ -99,7 +99,7 @@ final class DocumentModel: ObservableObject {
 
     /// "2 of 5" when several documents are open, otherwise nil.
     var trailPosition: String? {
-        trail.count > 1 ? "\(position + 1) of \(trail.count)" : nil
+        trail.count > 1 ? String(localized: "\(position + 1) of \(trail.count)") : nil
     }
 
     /// Folder the open document lives in — the base for relative references.
@@ -221,8 +221,8 @@ final class DocumentModel: ObservableObject {
                 || !FileManager.default.isReadableFile(atPath: url.path)
             needsAccessToOpen = denied && FileManager.default.fileExists(atPath: url.path)
             errorMessage = needsAccessToOpen
-                ? "ReadmeLens does not have permission to read “\(url.lastPathComponent)”."
-                : "Could not read \(url.lastPathComponent): \(error.localizedDescription)"
+                ? String(localized: "ReadmeLens does not have permission to read “\(url.lastPathComponent)”.")
+                : String(localized: "Could not read \(url.lastPathComponent): \(error.localizedDescription)")
         }
         isLoading = false
     }

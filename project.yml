@@ -35,7 +35,8 @@ targets:
         excludes:
           - "QuickLook/**"
       - path: Resources/Assets.xcassets
-      - path: Resources/Welcome.md
+      - path: Resources/Welcome
+      - path: Resources/Localizable.xcstrings
       - path: Resources/Mermaid
         type: folder   # a real folder reference, not a flattened group — mermaid.min.js
                         # must land at Contents/Resources/Mermaid/, not Resources/ directly
@@ -64,6 +65,7 @@ targets:
       - path: Sources
         excludes:
           - "App/ReadmeLensApp.swift"
+      - path: Resources/Localizable.xcstrings
     dependencies:
       - package: Markdown
         product: Markdown

@@ -40,9 +40,9 @@ struct ThemeFile: Codable {
         var errorDescription: String? {
             switch self {
             case let .badColor(field, value):
-                return "\(field): “\(value)” is not a hex colour like #1F2328."
+                return String(localized: "\(field): “\(value)” is not a hex colour like #1F2328.")
             case let .badAppearance(value):
-                return "appearance: “\(value)” must be \"dark\" or \"light\"."
+                return String(localized: "appearance: “\(value)” must be \"dark\" or \"light\".")
             }
         }
     }
