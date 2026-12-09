@@ -59,7 +59,9 @@ private struct AppearanceSettings: View {
                 } header: {
                     Text("Follow System pairing")
                 } footer: {
-                    Text("macOS is currently \(themeStore.systemIsDark ? "dark" : "light").")
+                    Text(themeStore.systemIsDark
+                         ? String(localized: "macOS is currently dark.")
+                         : String(localized: "macOS is currently light."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -117,7 +119,7 @@ private struct TypographySettings: View {
     }
 
     private func slider(
-        _ label: String, value: Binding<Double>,
+        _ label: LocalizedStringKey, value: Binding<Double>,
         range: ClosedRange<Double>, unit: String, decimals: Int = 0
     ) -> some View {
         HStack {
@@ -146,7 +148,7 @@ private struct TypographyPreview: View {
             Text("Body text at \(Int(typography.body))pt, the size paragraphs render at.")
                 .font(.system(size: typography.body))
                 .foregroundStyle(theme.fg)
-            Text("let code = \"sample\"")
+            Text(verbatim: "let code = \"sample\"")
                 .font(.system(size: typography.code, design: .monospaced))
                 .foregroundStyle(theme.syntaxColor(.string))
                 .padding(6)
@@ -249,9 +251,9 @@ private struct CustomThemeList: View {
     private func export() {
         do {
             let url = try store.export(themeStore.current)
-            exportMessage = "Wrote \(url.lastPathComponent)"
+            exportMessage = String(localized: "Wrote \(url.lastPathComponent)")
         } catch {
-            exportMessage = "Could not export: \(error.localizedDescription)"
+            exportMessage = String(localized: "Could not export: \(error.localizedDescription)")
         }
     }
 }
@@ -281,8 +283,8 @@ private struct UpdateSettings: View {
                 Button("Check for Updates Now") { updater.checkForUpdates() }
             } footer: {
                 Text(lastChecked.map {
-                    "Last checked \($0.formatted(date: .abbreviated, time: .shortened))."
-                } ?? "Never checked yet.")
+                    String(localized: "Last checked \($0.formatted(date: .abbreviated, time: .shortened)).")
+                } ?? String(localized: "Never checked yet."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -92,21 +92,21 @@ final class SearchModelTests: XCTestCase {
 
     func testSummaryCountsPosition() {
         let search = model("a a a", query: "a")
-        XCTAssertEqual(search.summary, "1 of 3")
+        XCTAssertEqual(search.summary, String(localized: "\(1) of \(3)"))
         search.next()
-        XCTAssertEqual(search.summary, "2 of 3")
+        XCTAssertEqual(search.summary, String(localized: "\(2) of \(3)"))
     }
 
     func testNoResultsSummary() {
-        XCTAssertEqual(model("hello", query: "zzz").summary, "No results")
+        XCTAssertEqual(model("hello", query: "zzz").summary, String(localized: "No results"))
     }
 
     func testNavigationWrapsBothWays() {
         let search = model("a a a", query: "a")
         search.previous()
-        XCTAssertEqual(search.summary, "3 of 3")
+        XCTAssertEqual(search.summary, String(localized: "\(3) of \(3)"))
         search.next()
-        XCTAssertEqual(search.summary, "1 of 3")
+        XCTAssertEqual(search.summary, String(localized: "\(1) of \(3)"))
     }
 
     func testCodeBlocksAreSearched() {

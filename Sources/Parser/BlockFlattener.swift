@@ -177,7 +177,7 @@ struct BlockFlattener {
                         return child.children
                     }
                     return nil
-                }.first ?? [.text("Details")]
+                }.first ?? [.text(String(localized: "Details"))]
                 output.append(
                     RenderBlock(id: block.id, kind: .disclosure(summary: summary, blocks: inner))
                 )

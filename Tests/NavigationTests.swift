@@ -144,13 +144,13 @@ final class NavigationTests: XCTestCase {
         model.open([a, b, c])
 
         XCTAssertEqual(model.url?.lastPathComponent, "a.md")
-        XCTAssertEqual(model.trailPosition, "1 of 3")
+        XCTAssertEqual(model.trailPosition, String(localized: "\(1) of \(3)"))
         XCTAssertFalse(model.canGoBack)
         XCTAssertTrue(model.canGoForward)
 
         model.goForward()
         XCTAssertEqual(model.url?.lastPathComponent, "b.md")
-        XCTAssertEqual(model.trailPosition, "2 of 3")
+        XCTAssertEqual(model.trailPosition, String(localized: "\(2) of \(3)"))
         XCTAssertTrue(model.canGoBack)
 
         model.goForward()
@@ -173,7 +173,7 @@ final class NavigationTests: XCTestCase {
         let model = DocumentModel()
         model.open([a, image, b])
         XCTAssertEqual(model.trail.map(\.lastPathComponent), ["a.md", "b.markdown"])
-        XCTAssertEqual(model.trailPosition, "1 of 2")
+        XCTAssertEqual(model.trailPosition, String(localized: "\(1) of \(2)"))
         XCTAssertEqual(model.url?.lastPathComponent, "a.md")
     }
 
@@ -189,7 +189,7 @@ final class NavigationTests: XCTestCase {
         model.goForward()                       // nothing to do; still on a
         model.append([b, c])
 
-        XCTAssertEqual(model.trailPosition, "1 of 3")
+        XCTAssertEqual(model.trailPosition, String(localized: "\(1) of \(3)"))
         XCTAssertEqual(model.url?.lastPathComponent, "a.md")
         XCTAssertTrue(model.canGoForward)
         XCTAssertEqual(model.trail.map(\.lastPathComponent), ["a.md", "b.md", "c.md"])

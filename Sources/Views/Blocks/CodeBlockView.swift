@@ -142,7 +142,7 @@ struct CodeBlockView: View {
             }
             .buttonStyle(.plain)
             .padding(8)
-            .help(didCopy ? "Copied" : "Copy code")
+            .help(didCopy ? Text("Copied") : Text("Copy code"))
         }
     }
 

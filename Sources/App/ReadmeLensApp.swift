@@ -69,8 +69,8 @@ struct ReadmeLensApp: App {
                     .keyboardShortcut("o", modifiers: .command)
                 Divider()
                 Button(defaultApp.isDefault
-                       ? "ReadmeLens Opens Markdown Files"
-                       : "Open Markdown Files with ReadmeLens…") {
+                       ? String(localized: "ReadmeLens Opens Markdown Files")
+                       : String(localized: "Open Markdown Files with ReadmeLens…")) {
                     Task { await defaultApp.makeDefault() }
                 }
                 .disabled(defaultApp.isDefault)
@@ -86,7 +86,9 @@ struct ReadmeLensApp: App {
                     .disabled(search.matches.isEmpty)
             }
             CommandGroup(after: .toolbar) {
-                Button(document.isOutlineVisible ? "Hide Outline" : "Show Outline") {
+                Button(document.isOutlineVisible
+                       ? String(localized: "Hide Outline")
+                       : String(localized: "Show Outline")) {
                     document.isOutlineVisible.toggle()
                 }
                 .keyboardShortcut("s", modifiers: [.command, .option])

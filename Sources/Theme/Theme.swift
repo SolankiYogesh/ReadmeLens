@@ -16,11 +16,11 @@ enum AlertKind: String, CaseIterable, Hashable {
 
     var title: String {
         switch self {
-        case .note:      return "Note"
-        case .tip:       return "Tip"
-        case .important: return "Important"
-        case .warning:   return "Warning"
-        case .caution:   return "Caution"
+        case .note:      return String(localized: "Note")
+        case .tip:       return String(localized: "Tip")
+        case .important: return String(localized: "Important")
+        case .warning:   return String(localized: "Warning")
+        case .caution:   return String(localized: "Caution")
         }
     }
 

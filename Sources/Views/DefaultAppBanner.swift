@@ -25,8 +25,7 @@ struct DefaultAppBanner: View {
                 Text("ReadmeLens opens Markdown files, but from a temporary location")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(theme.fg)
-                Text("Move the app to your Applications folder and set it again, "
-                     + "or the association breaks when this build is cleaned.")
+                Text("Move the app to your Applications folder and set it again, or the association breaks when this build is cleaned.")
                     .font(.system(size: 11))
                     .foregroundStyle(theme.fgMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -82,7 +81,7 @@ struct DefaultAppBanner: View {
 
     private var detail: String {
         coordinator.lastError
-            ?? "Double-clicking a .md file in Finder will open it here."
+            ?? String(localized: "Double-clicking a .md file in Finder will open it here.")
     }
 
     private func makeDefault() {

@@ -33,8 +33,8 @@ final class SearchModel: ObservableObject {
 
     var summary: String {
         if query.isEmpty { return "" }
-        if matches.isEmpty { return "No results" }
-        return "\(currentIndex + 1) of \(matches.count)"
+        if matches.isEmpty { return String(localized: "No results") }
+        return String(localized: "\(currentIndex + 1) of \(matches.count)")
     }
 
     /// Ranges to highlight, keyed by block id.

@@ -73,14 +73,14 @@ final class CustomThemeStore: ObservableObject {
                 guard Theme.builtin(id: theme.id) == nil else {
                     problems.append(LoadFailure(
                         file: file.lastPathComponent,
-                        reason: "id “\(theme.id)” is already used by a built-in theme."
+                        reason: String(localized: "id “\(theme.id)” is already used by a built-in theme.")
                     ))
                     continue
                 }
                 guard !loaded.contains(where: { $0.id == theme.id }) else {
                     problems.append(LoadFailure(
                         file: file.lastPathComponent,
-                        reason: "duplicate id “\(theme.id)”."
+                        reason: String(localized: "duplicate id “\(theme.id)”.")
                     ))
                     continue
                 }
@@ -88,7 +88,7 @@ final class CustomThemeStore: ObservableObject {
             } catch let error as ThemeFile.LoadError {
                 problems.append(LoadFailure(
                     file: file.lastPathComponent,
-                    reason: error.localizedDescription ?? "invalid theme."
+                    reason: error.localizedDescription ?? String(localized: "invalid theme.")
                 ))
             } catch {
                 problems.append(LoadFailure(
